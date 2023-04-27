@@ -1,11 +1,11 @@
 
 ## primer_trimming.sh
----
+
 ### Unix Dependencies:
 * Cutadapt v.4.2     https://cutadapt.readthedocs.io/en/stable/
 
 ## dada2QAQC.R
----
+
 ### R CRAN:
 * tidyverse v.2.2.0
 * seqinr v.4.2-23
@@ -16,4 +16,3 @@
 
 
 ## .qmd
----
