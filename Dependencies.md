@@ -1,6 +1,19 @@
+
 ## primer_trimming.sh
-Dependencies:
+---
+### Unix Dependencies:
+* Cutadapt v.4.2     https://cutadapt.readthedocs.io/en/stable/
 
 ## dada2QAQC.R
+---
+### R CRAN:
+* tidyverse v.2.2.0
+* seqinr v.4.2-23
+* digest v.0.6.31
+### Bioconductor:
+* dada2 v.1.26.0
+* ShortRead v.1.56.1
+
 
 ## .qmd
+---
