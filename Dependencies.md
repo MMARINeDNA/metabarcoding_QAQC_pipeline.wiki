@@ -2,6 +2,7 @@
 ## primer_trimming.sh
 
 ### Unix Dependencies:
+* Python v.3.8 https://www.python.org/downloads/
 * Cutadapt v.4.2     https://cutadapt.readthedocs.io/en/stable/
 
 ## dada2QAQC.R
