@@ -1,7 +1,7 @@
 
 ## primer_trimming.sh
 
-### Unix Dependencies:
+### Unix:
 * Python v.3.8  https://www.python.org/downloads/
 * Cutadapt v.4.2  https://cutadapt.readthedocs.io/en/stable/
 * Quarto v.1.3+  https://quarto.org/docs/get-started/
@@ -18,5 +18,23 @@
 
 
 ## .qmd
+### Unix:
 * pandoc v.3.0.1+
+### R CRAN:
+* quarto
+* rmarkdown
+* tidyverse
+* pander
+* pandoc
+* ggplot2
+* dplyr
+* strex
+* sqldf
+* knitr
+* rmdformats
+* data.table
+* filesstrings
+### Bioconductor:
+* phyloseq
+
 
