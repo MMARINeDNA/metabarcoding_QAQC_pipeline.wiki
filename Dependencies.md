@@ -1,5 +1,5 @@
 
-It is recommended that you use the provided docker image to run this pipeline instead of manually installing these dependencies onto your device.  Click <a href="url">here</a> for Docker/Singularity instructions.  
+It is recommended that you use the provided docker image to run this pipeline instead of manually installing these dependencies onto your device.  Click <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Docker-Singularity-Image">here</a> for Docker/Singularity instructions.  
 ## primer_trimming.sh
 
 ### Unix:
