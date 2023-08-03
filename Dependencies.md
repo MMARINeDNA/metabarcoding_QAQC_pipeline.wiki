@@ -1,4 +1,5 @@
 
+It is recommended that you use the provided docker image to run this pipeline instead of manually installing these dependencies onto your device.  Click <a href="url">here</a> for Docker/Singularity instructions.  
 ## primer_trimming.sh
 
 ### Unix:
