@@ -8,4 +8,11 @@ Many of the scripts in this pipeline pull from a file named **primer_data.csv**.
 | DL   | DL              | TCACCCAAAGCTGRARTTCTA  | 21              | GCGGGTTGCTGGTTTCACG         | 19              | 29     | 20     | 429                           | 429                           | 475                 | 200                 | 450      | 12      | Cetacean_Dloop_Baker_NWFSC.fasta | DL_prev_hashes.csv  |
 | C16  | C16             | GACGAGAAGACCCTAWTGAGCT | 22              | AAATTACGCTGTTATCCCT         | 19              | NA     | NA     | 249                           | 249                           | 320                 | NA                  | NA       | NA      | ceph_C16_sanger.fasta            | C16_prev_hashes.csv |
 
+**explanation for each column here!**
+
+
+## Sample Naming Conventions
+The cutadapt portion of the metabarcoding pipeline (primer_trimming.sh) is dependant on 
+
+<p style="text-align:center;"><img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/file_structure.png" alt="photo of filesystem" width="500" class="center"/></p>
 
