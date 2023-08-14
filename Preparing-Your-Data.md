@@ -36,3 +36,10 @@ The cutadapt portion of the metabarcoding pipeline (primer_trimming.sh) is depen
 
 <p style="text-align:center;"><img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/sample_naming.png" alt="photo of sample naming scheme" width="800" class="center"/></p>
 
+|                   |                                                                                                                               |
+|-------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| Primer            | Primer used in sample. Must match **primer_data.csv**                                                                         |
+| SampleID          | SampleID of sample. Can be formatted differently but must match **Hake_2019_metadata.csv** to successfully create .html file. |
+| Dilution          | Amount of dilution performed on sample due to environmental contamination                                                     |
+| Replicate         | Technical Replicate number                                                                                                    |
+| Miseq Sample Data | Sample data that is created by illumina sequencing.  This appended to the output files by the illumina sequencer.             |
