@@ -1,7 +1,7 @@
 # Singularity: Recommended for running on a server/HPC
 We recommend using Singularity to run this wrapper if you don't have root/privileged access, such as on a HPC or server. This method also works for personal computers that run on linux. (Note that Singularity only runs on Linux natively.  Macs and Windows can run it through a virtual machine)
 ### Step 1: Make Sure Singularity is Installed 
-Contact your HPC or manually install Singularity:
+Contact your HPC or manually install Singularity:<br>
 https://docs.sylabs.io/guides/3.0/user-guide/installation.html#install-on-linux 
 
 Check your singularity installation was successful by running:
@@ -95,5 +95,23 @@ docker run -it -v "{path to muri_metabarcoding}":/muri_metabarcoding -v "{path t
 For example, if I were to run this on my laptop, I would run the command:\
 ```
 docker run -it -v "/Users/alexandriaim/Desktop/muri_metabarcoding":/muri_metabarcoding -v "/Users/alexandriaim/git/metabarcoding_QAQC_pipeline":/metabarcoding_QAQC_pipeline alexandriaim/muri_image:latest bash
+```
+
+When you run this command, you should see a screen similar to:
+```
+root@8986128bd812:/# ls
+bin   dev  home  lib    lib64    libx32  metabarcoding_QAQC_pipeline  muri_metabarcoding  proc            root  sbin  sys  usr
+boot  etc  init  lib32  libexec  media   mnt                          opt                 rocker_scripts  run   srv   tmp  var
+root@8986128bd812:/#
+```
+
+### Step 6: Change Directories into metabarcoding_QAQC_pipeline and Run the Pipeline
+Change directories into `metabarcoding_QAQC_pipeline`:
+```
+cd metabarcoding_QAQC_pipeline
+```
+You can change directories and work in the docker container, similar to your own computer. When you want to exit the docker container, run:
+```
+exit
 ```
 Now, you can run the rest of the pipeline starting from <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/tree/main#step-4-run-metabarcoding_wrappersh">**Step 4**</a>.
