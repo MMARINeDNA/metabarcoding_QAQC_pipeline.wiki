@@ -1,5 +1,5 @@
 
-**If you're working on a HPC, it is recommended that you use the provided docker image to run this pipeline instead of manually installing these dependencies onto your device.  Click <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Singularity-Image">here</a> for Docker/Singularity instructions.**
+**If you're working on a HPC, it is recommended that you use the provided docker image to run this pipeline instead of manually installing these dependencies onto your device.  Click <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Docker-&-Singularity-Image">here</a> for Docker/Singularity instructions.**
 
 
 If you're working on your personal computer, we'd suggest using this script to install the R dependencies, and individually installing the Unix dependencies. Change directories into the metabarcoding_QAQC_pipeline directory and run:
