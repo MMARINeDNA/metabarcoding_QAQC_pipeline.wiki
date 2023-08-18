@@ -20,7 +20,9 @@ This pipeline was created for the MURI project to process and do preliminary ana
 
 ## Overview of Metabarcoding Pipeline:
 
-<p style="text-align:center;"><img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/flowchart.png" alt="photo of metadata pipeline" width="400" class="center"/></p>
+<div style="text-align:center;">
+<img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/flowchart.png" alt="photo of metadata pipeline" width="400" class="center"/>
+</div>
 
 
 ### Primer Trimming
