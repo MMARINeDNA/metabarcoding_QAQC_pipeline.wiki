@@ -54,3 +54,10 @@ if(where_trim_all_Rs > primer.data$max_trim[i]){
 } 
 ```
 
+What this does is:
+* **Determines the quality at each base** - The qa() function calculates the quality score at each position of the sequence for each read
+* **Find the average quality for each base** - Then, rowsum() to find the average quality at each base in the sequence
+* **Use Sliding Window to Determine where to trim** - Use a window size of 10 to iterate along the vector of average qualities.  Within the window, we find the mean qual score within the window.  Once that mean quality reaches below a certain threshold (supplied by `primer_data.csv`), we take the first value of that window and add it to a vector called `trimsF/R`.
+* **Repeat with all Samples** - Repeat this sliding window calculation with each sample and append where to trim to `trimsF/R`.
+* **Use Median to Determine Where to Trim All Samples** - We then take the median of `trimsF/R` to use as the input to `truncLen` to trim the right end of reads based on quality.  Notice that we do this calculation for Forward and Reverse reads separately, as reverse reads tend to have lower quality overall/have an earlier quality dropoff.  
+

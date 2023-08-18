@@ -20,8 +20,8 @@ This pipeline was created for the MURI project to process and do preliminary ana
 
 ## Overview of Metabarcoding Pipeline:
 
+<p style="text-align:center;"><img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/flowchart.png" alt="photo of metadata pipeline" width="800" class="center"/></p>
 
-########## This is Where the flowchart will go! ##########
 
 ### Primer Trimming
 We start by trimming off primers, barcodes, and illumina adapters using the Cutadapt software.  The primer sequences are read in from the `primer_data.csv` file.  For each file, we detect what primer was used using the file name (see further documentation here), and then use the following command to trim primers using Cutadapt:
