@@ -1,17 +1,7 @@
-### To add when have wifi:
-* add link to MURI website
-* add link to I'm using new primers
-* add picture!
-* add cutadapt link
-* link to how to name files
-* turn flag descriptions into table
-* link to dada2 page
-* add link to run the pipeline
-* update Table of Contents
 
 *Welcome to the metabarcoding_QAQC_pipeline wiki!*
 
-This pipeline was created for the MURI project to process and do preliminary analysis on eDNA metabarcoding data that was produced using an Illumina MiSeq.  This pipeline can be used to process metabarcoding data not affiliated with the project, but will need some tweaking.  Check out the guide to using this pipeline on primers other an Mifish, Dloop, and C16/C18.
+This pipeline was created for the <a href="https://www.ednacollab.org/mmarinedna-about">MURI project</a> to process and do preliminary analysis on eDNA metabarcoding data that was produced using an Illumina MiSeq.  This pipeline can be used to process metabarcoding data not affiliated with the project, but will need some tweaking.  Check out the <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/I'm-Using-New-Primers:-A-Guide">guide</a> to using this pipeline on primers other an Mifish, Dloop, and C16/C18.
 
 ### Table of Contents:
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dependencies">Dependencies</a> <br>
@@ -26,7 +16,8 @@ This pipeline was created for the MURI project to process and do preliminary ana
 
 
 ### Primer Trimming
-We start by trimming off primers, barcodes, and illumina adapters using the Cutadapt software.  The primer sequences are read in from the `primer_data.csv` file.  For each file, we detect what primer was used using the file name (see further documentation here), and then use the following command to trim primers using Cutadapt:
+We start by trimming off primers, barcodes, and illumina adapters using the <a href="https://cutadapt.readthedocs.io/en/stable/">Cutadapt</a> software.  The primer sequences are read in from the `primer_data.csv` file.  For each file, we detect what primer was used using the file name (see further documentation [here](https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Preparing-Your-Data#sample-naming-conventions)), and then use the following command to trim primers using Cutadapt:
+
 
 ```
 ${CUTADAPT} -g ${MFU_F} \
@@ -45,7 +36,7 @@ ${CUTADAPT} -g ${MFU_F} \
 -j 0 idk bro i think its parallelized
 
 ### Taxonomic Assignment
-We use the DADA2 software to assign taxonomy to amplicon sequences.  However, some processing is necassary before we can assign taxonomy.  A brief overview of the process is as follows: 
+We use the [DADA2 software](https://benjjneb.github.io/dada2/index.html) to assign taxonomy to amplicon sequences.  However, some processing is necassary before we can assign taxonomy.  A brief overview of the process is as follows: 
 * Determine quality trimming length
 * Filter and trim for quality and length
 * Dereplicate
@@ -57,11 +48,10 @@ We use the DADA2 software to assign taxonomy to amplicon sequences.  However, so
 * Assign Taxonomy
 * Create and Save Output Files
   
-For a more detailed explanation of these steps, check out this page dedicated to this script.
+For a more detailed explanation of these steps, check out [this page](https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dada2-Documentation) dedicated to this script.
 
 ### Preliminary Analysis
 This is a quarto file that will take in the output files from DADA2 and create plots and statistics regarding read retention, read lengths, quality, and more.  
-
 
 # Running the Pipeline
 
