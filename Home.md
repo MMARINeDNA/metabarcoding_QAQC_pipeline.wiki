@@ -28,12 +28,15 @@ ${CUTADAPT} -g ${MFU_F} \
     -j 0 \
 "${R1}" "${R2}" 1> "../cutadapt_reports/${FILE_NAME}_trim_report.txt"
 ```
--g sequence of the forward primer
--G sequence of the reverse primer
--o output location of forward fastq file
--p output location of reverse fastq file
---discard-untrimmed discard sequences where the primer is not found
--j 0 idk bro i think its parallelized
+| Flag                | Meaning                                            |
+|---------------------|----------------------------------------------------|
+| -g                  | sequence of the forward primer                     |
+| -G                  | sequence of the reverse primer                     |
+| -o                  | output location of forward fastq file              |
+| -p                  | output location of reverse fastq file              |
+| --discard-untrimmed | discard sequences where the primer is not found    |
+| -j                  | automatically detect the number of available cores |
+
 
 ### Taxonomic Assignment
 We use the [DADA2 software](https://benjjneb.github.io/dada2/index.html) to assign taxonomy to amplicon sequences.  However, some processing is necassary before we can assign taxonomy.  A brief overview of the process is as follows: 
