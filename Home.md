@@ -7,6 +7,10 @@ This pipeline was created for the <a href="https://www.ednacollab.org/mmarinedna
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dependencies">Dependencies</a> <br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Preparing-Your-Data">Preparing Your Data</a><br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Docker-&-Singularity-Image">Docker/Singularity Image</a><br>
+<a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dada2-Documentation">DADA2 Script Documentation</a><br>
+<a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/I'm-Using-New-Primers:-A-Guide">I'm Using New Primers: A Guide</a> (under construction)<br>
+<a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Metadata">Metadata</a> (under construction)<br>
+<a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Outputs">Outputs</a> (under construction)<br>
 
 ## Overview of Metabarcoding Pipeline:
 
