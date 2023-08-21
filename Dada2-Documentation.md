@@ -71,3 +71,50 @@ We use this code to filter out reads by size:
     write.csv(filteredout.seqtab.nochim,paste0(output_location,"/logs/","filtered_out_asv.csv"))
 ```
 The upper and lower bounds of the filtering are provided by `primer_data.csv`. The filtered out ASVs are written to the file `filtered_out_asv.csv`, which is in the logs directory.
+
+### Sequence Hashing & Known Sequence Database
+To aid in keeping track of sequences in multi-sample experiments, we applied a hashing algorithm to the sequences DADA2 finds.  Hashing "translates" our DNA sequences into a shorter sequence of letters, numbers, and symbols.  These sequences are shorter and easier to store.  To learn more about hashing algorithms, check out this [link](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1138/lectures/19/Slides19.pdf).  
+
+Here is the code that implements the hashing on found ASV's 
+
+```
+### Create Hashing  ---------------------------------------------------------------
+    
+    # define output files
+    conv_file <- file.path(output_location,"csv_output",paste0(run_name,"_",primer.data$locus_shorthand[i],"_hash_key.csv"))
+    conv_file.fasta <- file.path(output_location,"csv_output",paste0(run_name,"_",primer.data$locus_shorthand[i],"_hash_key.fasta"))
+    ASV_file <-  file.path(output_location,"csv_output",paste0(run_name,"_",primer.data$locus_shorthand[i],"_ASV_table.csv"))
+    taxonomy_file <- file.path(output_location,"csv_output",paste0(run_name,"_",primer.data$locus_shorthand[i],"_taxonomy_output.csv"))
+    bootstrap_file <- file.path(output_location,"logs",paste0(run_name,"_",primer.data$locus_shorthand[i],"_tax_bootstrap.csv"))
+    
+    # create ASV table and hash key 
+    print(paste0("creating ASV table and hash key...", Sys.time()))
+    seqtab.nochim.df <- as.data.frame(cleaned.seqtab.nochim)
+    conv_table <- tibble( Hash = "", Sequence ="")
+    Hashes <- map_chr (colnames(seqtab.nochim.df), ~ digest(.x, algo = "sha1", serialize = F, skip = "auto"))
+    conv_table <- tibble (Hash = Hashes,
+                          Sequence = colnames(seqtab.nochim.df))
+    
+    write_csv(conv_table, conv_file) # write hash key into a csv
+    write.fasta(sequences = as.list(conv_table$Sequence), # write hash key into a fasta
+                names     = as.list(conv_table$Hash),
+                file.out = conv_file.fasta)
+    sample.df <- tibble::rownames_to_column(seqtab.nochim.df,"Sample_name")
+    sample.df <- data.frame(append(sample.df,c(Label=primer.data$locus_shorthand[i]), after = 1))
+    current_asv <- bind_cols(sample.df %>%
+                                    dplyr::select(Sample_name, Label),
+                                  seqtab.nochim.df)
+    current_asv <- current_asv %>%
+      pivot_longer(cols = c(- Sample_name, - Label),
+                   names_to = "Sequence",
+                   values_to = "nReads") %>%
+          filter(nReads > 0)
+    current_asv <- merge(current_asv,conv_table, by="Sequence") %>%
+      select(-Sequence) %>%
+      relocate(Hash, .after=Label)
+  
+    write_csv(current_asv, ASV_file) # write asv table into a csv
+
+```
+
+We also create a known sequence database for each primer.  These databases (.csv files) are located in the `muri_metabarcoding/metadata/known_hashes` directory.  Every time we assign taxonomy and find a new ASV with an assignment that has **100% bootstrap confidence**, we add that hash and its taxonomic assignments to that primer's `known_hashes` database.  The most computationally heavy part of the pipeline is assigning taxonomy, and having these known hashes allows us to save computational energy.  Before assigning taxonomy, we first check to see if any of the new ASVs can be found in the `known_hashes` database.  If so, we use that taxonomic assignment instead of assigning taxonomy again using DADA2.
