@@ -58,3 +58,16 @@ What this does is:
 * **Repeat with all Samples** - Repeat this sliding window calculation with each sample and append where to trim to `trimsF/R`.
 * **Use Median to Determine Where to Trim All Samples** - We then take the median of `trimsF/R` to use as the input to `truncLen` to trim the right end of reads based on quality.  Notice that we do this calculation for Forward and Reverse reads separately, as reverse reads tend to have lower quality overall/have an earlier quality dropoff.  
 
+### Filter Merged Reads by Size
+
+After merging reads, there will sometimes be sequences that are longer or shorter than your target sequence length.  This can be for many reasons: sample contamination, low quality reads, etc.  For example, when we were processing our data, we found bacterial sequences that were being amplified by primers made to amplify fish DNA.  However, these sequences were 100 bp longer than our target sequence, so we were able to filter the bacterial sequences out here. 
+
+We use this code to filter out reads by size:
+```
+### Filter by Size ---------------------------------------------------------------
+    indexes.to.keep <- which((nchar(colnames(seqtab.nochim)) <= primer.data$max_amplicon_length[i]) & ((nchar(colnames(seqtab.nochim))) >= primer.data$min_amplicon_length[i]))
+    cleaned.seqtab.nochim <- seqtab.nochim[,indexes.to.keep]
+    filteredout.seqtab.nochim <- seqtab.nochim[,!indexes.to.keep]
+    write.csv(filteredout.seqtab.nochim,paste0(output_location,"/logs/","filtered_out_asv.csv"))
+```
+The upper and lower bounds of the filtering are provided by `primer_data.csv`. The filtered out ASVs are written to the file `filtered_out_asv.csv`, which is in the logs directory.
