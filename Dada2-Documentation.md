@@ -1,15 +1,13 @@
 to add when i have wifi:
-* link to dada2 tutorial
 * add pic of qual plots
-* add link to troubleshooting trunclen
 
-A lot of our DADA2 script is pulled from DADA2's Tutorial, which you can check out for further explanation. However, we slightly modified/added to their existing tools to further automate and refine the process for our project's needs. Below is documentation for code that deviates from DADA2's tutorial.
+A lot of our DADA2 script is pulled from [DADA2's Tutorial](https://benjjneb.github.io/dada2/tutorial.html), which you can check out for further explanation. However, we slightly modified/added to their existing tools to further automate and refine the process for our project's needs. Below is documentation for code that deviates from DADA2's tutorial.
 ### Determine quality trimming length
 This is a sliding window algorithm that determines where to truncate reads based on quality score.  With Illumina reads, quality tends to drop off towards the end of the read.  This is especially true of longer reads (300+ bp).  
 
 ########## insert pic of qual scores ##########
 
-In a typical DADA2 workflow, you would look at these quality plots to determine by eye where to trim.  Ideally, you would want to strike a balance between keeping enough of the sequences (so you can merge reads) and trimming off low quality bases.  As you would guess, there is a lot of *discourse* about how to decide these parameters.  
+In a typical DADA2 workflow, you would look at these quality plots to determine by eye where to trim.  Ideally, you would want to strike a balance between keeping enough of the sequences (so you can merge reads) and trimming off low quality bases.  As you would guess, there is a lot of [*discourse*](https://github.com/benjjneb/dada2/issues/817) about how to decide these parameters.  
 
 To aid in reproducability and automation, we created a simple algorithm that decides where to trim forward and reverse reads.  Below is the code:
 
