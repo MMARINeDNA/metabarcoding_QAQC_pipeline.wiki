@@ -105,7 +105,7 @@ cp ./bin/*  ~/Desktop/muri_metabarcoding/scripts
 cp -r ./metadata/* ~/Desktop/muri_metabarcoding/metadata
 ```
 
-## Step 3: Move Raw Fastq's into raw_fastq
+## Step 3: Move Raw Fastq's into raw_fastq and Sample Sheet to metadata
 ---
 Copy your raw fastq's into the raw_fastq directory.  A command that would do this would look like:
 
