@@ -13,9 +13,16 @@ These files are found in the `muri_metabarcoding/final_output/csv_output` direct
 These files are found in the `muri_metabarcoding/final_output/rdata_output` directory. All files will have the {RUN NAME} as a prefix and {PRIMER} at the end in the file name.  For example: `MURI306_output_DL.Rdata`
 
 When you load this Rdata file into R, it creates the following objects in your R global environment:
-* cleaned.seqtab.nochim - sample name on rows and DNA sequence in columns. Frequency of each sequence per sample.
-* freq.nochim - proportion of reads that were chimeras
-* track - tracking of how many reads were filtered out during each step of the script
+|                       |                                                                                        |
+|-----------------------|----------------------------------------------------------------------------------------|
+| cleaned.seqtab.nochim | sample name on rows and DNA sequence in columns. Frequency of each sequence per sample |
+| freq.nochim           | proportion of reads that were chimeras                                                 |
+| track                 | tracking of how many reads were filtered out during each step of the script            |
+| joined_old_new_taxa   | taxonomy output with hash, sequence, and taxonomy assignments                          |
+| where_trim_all_Fs     | where quality trimming algorithm trimmed for forward sequences                         |
+| where_trim_all_Rs     | where quality trimming algorithm trimmed for reverse sequences                         |
+
 
 ## Logs
 These files are found in the `muri_metabarcoding/final_output/logs` directory.
+
