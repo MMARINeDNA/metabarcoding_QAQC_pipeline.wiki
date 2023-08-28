@@ -49,7 +49,10 @@ docker --help
 ### Step 2: Pull the Docker Image from DockerHub
 We've created a docker image with all of the dependencies for this metabarcoding pipeline already installed.  To pull the docker image (similar to pulling a github repository):
 ```
+# for linux
 docker pull alexandriaim/muri_image:latest 
+# for Macs 
+docker pull alexandriaim/muri_image:macV1
 ```
 This docker image should now be saved to your computer.  To check that you successfully pulled the image:
 ```
