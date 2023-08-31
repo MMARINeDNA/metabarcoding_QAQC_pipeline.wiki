@@ -1,0 +1,1 @@
+This is a quarto file that will take in the output files from DADA2 and create plots and statistics regarding read retention, read lengths, quality, and more.  

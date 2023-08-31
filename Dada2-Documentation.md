@@ -1,3 +1,16 @@
+### Quality Control, Filtering, & Taxonomic Assignment
+We use the [DADA2 software](https://benjjneb.github.io/dada2/index.html) to assign taxonomy to amplicon sequences.  However, some processing is necassary before we can assign taxonomy.  A brief overview of the process is as follows: 
+* Determine quality trimming length
+* Filter and trim for quality and length
+* Dereplicate
+* Learn error rates
+* Sample inference
+* Merge paired reads
+* Remove chimeras
+* Filter merged reads by size
+* Assign Taxonomy
+* Create and Save Output Files
+
 A lot of our DADA2 script is pulled from [DADA2's Tutorial](https://benjjneb.github.io/dada2/tutorial.html), which you can check out for further explanation. However, we slightly modified/added to their existing tools to further automate and refine the process for our project's needs. Below is documentation for code that deviates from DADA2's tutorial.
 ### Determine quality trimming length
 This is a sliding window algorithm that determines where to truncate reads based on quality score.  With Illumina reads, quality tends to drop off towards the end of the read.  This is especially true of longer reads (300+ bp).  
