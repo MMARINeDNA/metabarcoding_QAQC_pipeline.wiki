@@ -19,13 +19,13 @@ This pipeline was created for the <a href="https://www.ednacollab.org/mmarinedna
 <img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/flowchart.png" alt="photo of metadata pipeline" width="400" class="center"/>
 </p>
 
-**Step 1: Input Files** <br>
-Take fastq files from Illumina sequencer and prepare data for pipeline <br>
-**Step 2: Primer Trimming** <br>
-Use Cutadapt to trim primer sequences off of paired end sequences<br>
-**Step 3: QC, Filtering, and Taxonomic Assignment**<br>
-Use DADA2 to perform quality trimming, filtering, paired-read merging, and more data manipulation.  Assign taxonomy using DADA2's naive bayes classifier.<br>
-**Step 4: Preliminary Analysis**<br>
-Perform preliminary analysis with pyloseq and quarto.<br>
-**Step 5: Output Files**<br>
+### **Step 1: Input Files** 
+Take fastq files from Illumina sequencer and prepare data for pipeline 
+### **Step 2: Primer Trimming** 
+Use Cutadapt to trim primer sequences off of paired end sequences
+### **Step 3: QC, Filtering, and Taxonomic Assignment**
+Use DADA2 to perform quality trimming, filtering, paired-read merging, and more data manipulation.  Assign taxonomy using DADA2's naive bayes classifier.
+### **Step 4: Preliminary Analysis**
+Perform preliminary analysis with pyloseq and quarto.
+### **Step 5: Output Files**
 Review ouput files.
