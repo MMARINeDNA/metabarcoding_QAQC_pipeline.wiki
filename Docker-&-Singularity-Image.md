@@ -87,14 +87,14 @@ cp /path/to/SampleSheetUsed.csv /path/to/muri_metabarcoding/metadata
 Now, we will use our docker image to create a container with all of our dependencies installed. We will also mount our `muri_metabarcoding` directory and `metabarcoding_QAQC_pipeline` cloned repository into the container, so your data, scripts, and metadata will be accessible:
 
 ```
-docker run -it -v "{path to muri_metabarcoding}":/muri_metabarcoding -v "{path to metabarcoding_QAQC_pipeline}":/metabarcoding_QAQC_pipeline alexandriaim/muri_image:latest bash
+docker run -it -v "{path to muri_metabarcoding}":/muri_metabarcoding -v "{path to metabarcoding_QAQC_pipeline}":/metabarcoding_QAQC_pipeline alexandriaim/muri_image:multiarch_v1 bash
 ```
 
 **Notice that you will need to input the *abosolute* paths to muri_metabarcoding and metabarcoding_QAQC_pipeline in this command.**  This command will run our docker image as a new container.  The `-it` flag and `bash` command at the end will run an interactive `bash` shell in the container.  The `-v` flags mount the `muri_metabarcoding` directory and `metabarcoding_QAQC_pipeline` cloned repository into the container, with the same directory names.
 
-For example, if I were to run this on my laptop, I would run the command:\
+For example, if I were to run this on my laptop, I would run the command:
 ```
-docker run -it -v "/Users/alexandriaim/Desktop/muri_metabarcoding":/muri_metabarcoding -v "/Users/alexandriaim/git/metabarcoding_QAQC_pipeline":/metabarcoding_QAQC_pipeline alexandriaim/muri_image:latest bash
+docker run -it -v "/Users/alexandriaim/Desktop/muri_metabarcoding":/muri_metabarcoding -v "/Users/alexandriaim/git/metabarcoding_QAQC_pipeline":/metabarcoding_QAQC_pipeline alexandriaim/muri_image:multiarch_v1 bash
 ```
 
 When you run this command, you should see a screen similar to:
@@ -114,4 +114,4 @@ You can change directories and work in the docker container, similar to your own
 ```
 exit
 ```
-Now, you can run the rest of the pipeline starting from <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/tree/main#step-4-run-metabarcoding_wrappersh">**Step 4**</a>.
+Now, you can run the rest of the pipeline starting from <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Running-The-Pipeline#step-4-run-metabarcoding_wrappersh">**Step 4**</a>.
