@@ -12,6 +12,7 @@ For test data, visit the Zenodo: https://zenodo.org/record/8303276
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/I'm-Using-New-Primers:-A-Guide">I'm Using New Primers: A Guide</a> (under construction)<br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Metadata">Metadata</a><br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dada2-Documentation">DADA2 Script Documentation</a><br>
+[Preliminary Analysis](https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Preliminary-Analysis)<br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Outputs">Outputs</a><br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Running-The-Pipeline">Running the Pipeline</a><br>
 
