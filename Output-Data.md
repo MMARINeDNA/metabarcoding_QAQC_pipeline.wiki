@@ -26,3 +26,8 @@ When you load this Rdata file into R, it creates the following objects in your R
 ## Logs
 These files are found in the `muri_metabarcoding/final_output/logs` directory.
 
+|                      |                                                                                                                                                                                         |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| tax_bootstrap.csv    | taxonomy assignments (same as the taxonomy output) with the bootstrap confidence scores                                                                                                 |
+| cutadapt_reports     | directory of reports from each sample from primer trimming using cutadapt                                                                                                               |
+| filtered_out_asv.csv | asv's [filtered out by length](https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dada2-Documentation#filter-merged-reads-by-size) after merging are saved in this csv file |
