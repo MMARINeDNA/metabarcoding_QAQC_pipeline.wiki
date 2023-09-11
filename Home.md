@@ -3,6 +3,8 @@
 
 This pipeline was created for the <a href="https://www.ednacollab.org/mmarinedna-about">MURI project</a> to process and do preliminary analysis on eDNA metabarcoding data that was produced using an Illumina MiSeq.  This pipeline can be used to process metabarcoding data not affiliated with the project, but will need some tweaking.  Check out the <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/I'm-Using-New-Primers:-A-Guide">guide</a> to using this pipeline on primers other an Mifish, Dloop, and C16/C18.
 
+For test data, visit the Zenodo: https://zenodo.org/record/8303276
+
 ### Table of Contents:
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Dependencies">Dependencies</a> <br>
 <a href="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/wiki/Preparing-Your-Data">Preparing Your Data</a><br>
