@@ -12,14 +12,16 @@ We use the [DADA2 software](https://benjjneb.github.io/dada2/index.html) to assi
 * Create and Save Output Files
 
 A lot of our DADA2 script is pulled from [DADA2's Tutorial](https://benjjneb.github.io/dada2/tutorial.html), which you can check out for further explanation. However, we slightly modified/added to their existing tools to further automate and refine the process for our project's needs. Below is documentation for code that deviates from DADA2's tutorial.
+
 ### Determine quality trimming length
-This is a sliding window algorithm that determines where to truncate reads based on quality score.  With Illumina reads, quality tends to drop off towards the end of the read.  This is especially true of longer reads (300+ bp).  
+
+Sequence data produced on many platforms, including the very popular Illumina MiSeq, tend to have lower quality base calls toward the end of the sequence. This is especially true of longer sequences (300+ bp). Therefore, in the first QAQC step the raw sequence data are trimmed to remove poor quality bases at the end of each sequence. To determine the truncate length for forward and reverse sequences, we calculate the mean quality score along a sliding window of 10bp for the entire sequence. The value for each window is then averaged across all forward and reverse reads in the sequence dataset. The first window where mean Q score falls below a specific threshold is selected as the location where dada2 should truncate reads in the `filterAndTrim` step (`F_qual` and `R_qual` in `primer_data.csv`, optimized on a per-primer basis). 
 
 <p align="center">
 <img src="https://github.com/MMARINeDNA/metabarcoding_QAQC_pipeline/blob/main/metadata/pictures/example_quality.png" alt="photo of quality plots" width="400" class="center"/>
 </p>
 
-In a typical DADA2 workflow, you would look at these quality plots to determine by eye where to trim.  Ideally, you would want to strike a balance between keeping enough of the sequences (so you can merge reads) and trimming off low quality bases.  As you would guess, there is a lot of [*discourse*](https://github.com/benjjneb/dada2/issues/817) about how to decide these parameters.  
+In a typical DADA2 workflow, you would look at these quality plots to manually determine where to trim. Ideally, you want to strike a balance between keeping enough sequence length to successfully merge forward and reverse reads and trimming off low quality bases. As you would guess, there is a lot of [*discourse*](https://github.com/benjjneb/dada2/issues/817) about how to decide these parameters.  
 
 To aid in reproducability and automation, we created a simple algorithm that decides where to trim forward and reverse reads.  Below is the code:
 
