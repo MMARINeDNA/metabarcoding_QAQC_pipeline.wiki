@@ -67,9 +67,33 @@ if(where_trim_all_Rs > primer.data$max_trim[i]){
 What this does is:
 * **Determines the quality at each base** - The qa() function calculates the quality score at each position of the sequence for each read
 * **Find the average quality for each base** - Then, rowsum() to find the average quality at each base in the sequence
-* **Use Sliding Window to Determine where to trim** - Use a window size of 10 to iterate along the vector of average qualities.  Within the window, we find the mean qual score within the window.  Once that mean quality reaches below a certain threshold (supplied by `primer_data.csv`), we take the first value of that window and add it to a vector called `trimsF/R`.
+* **Use Sliding Window to Determine where to trim** - Use a window size of 10 to iterate along the vector of average qualities.  Within the window, we find the mean qual score within the window.  Once that mean quality reaches below a certain threshold (this value is supplied by the `F_qual` and `R_qual` columns in the `primer_data.csv` metadata input file), we take the first value of that window and add it to a vector called `trimsF/R`.
 * **Repeat with all Samples** - Repeat this sliding window calculation with each sample and append where to trim to `trimsF/R`.
 * **Use Median to Determine Where to Trim All Samples** - We then take the median of `trimsF/R` to use as the input to `truncLen` to trim the right end of reads based on quality.  Notice that we do this calculation for Forward and Reverse reads separately, as reverse reads tend to have lower quality overall/have an earlier quality dropoff.  
+
+### Filter and Trim sequence data
+
+Once we have determined the trim length for our forward and reverse sequences, we use dada2's `filterAndTrim` function to trim sequences based on quality and filter out sequences with too many errors or Ns. Our code for this is as follows: 
+
+```
+### Filter and Trim ---------------------------------------------------------------
+    print(paste0("Starting filter and trim...", Sys.time()))
+    out <- filterAndTrim(fnFs, filtFs, fnRs, filtRs, 
+                         trimRight = c(primer.data$primer_length_r[i],primer.data$primer_length_f[i]),
+                         truncLen = c(where_trim_all_Fs,where_trim_all_Rs),
+                          maxN=0, maxEE=c(2,2), truncQ=2, rm.phix=TRUE,
+                           compress=TRUE, multithread=TRUE, matchIDs=TRUE)
+    print(paste0("Finished filter and trim  ", Sys.time()))
+```
+
+See additional documentation for this function on the [dada2 tutorial](https://benjjneb.github.io/dada2/index.html). In the above code, the first four parameters specify the paths to input and output files for both forward and reverse sequences. The additional options we've included are:
+* **trimRight**: we include this to trim the primer from the right side of the sequence. CutAdapt only trims primers from the left side of each sequence, and in the case of shorter amplicon lengths (e.g. MiFish), this can cause downstream errors if the right-side primer extends beyond the length of the merged sequence.
+* **trunLen**: this option tells dada2 where to cut forward and reverse sequences. The truncate length was determined in the previous step, using an automated sliding average to find the location where the Q score falls below the threshold specified in `primer_data.csv`. 
+* **maxN, MaxEE, truncQ,** and **rm.phix** are all default options for quality filtering supplied by dada2. We left these defaults so that dada2 filters out any sequences with Ns, as well as sequences that surpass an estimated error rate (see [dada2 documentation](https://benjjneb.github.io/dada2/index.html for more on how this error rate is estimated), removes sequences with a Q score of 2 (this is redundant in our code but a good safety), and removes sequences determined to be from phiX. 
+
+### Dereplicate, infer sequences, and merge reads
+
+Once sequences have been filtered and trimmed, we use several dada2 functions to dereplicate our sequences, learn average error rates and infer sequences, and finally merge forward and reverse reads. Our code for these step does not deviate significantly from the [dada2 tutorial](https://benjjneb.github.io/dada2/index.html). 
 
 ### Filter Merged Reads by Size
 
@@ -83,9 +107,16 @@ We use this code to filter out reads by size:
     filteredout.seqtab.nochim <- seqtab.nochim[,!indexes.to.keep]
     write.csv(filteredout.seqtab.nochim,paste0(output_location,"/logs/","filtered_out_asv.csv"))
 ```
-The upper and lower bounds of the filtering are provided by `primer_data.csv`. The filtered out ASVs are written to the file `filtered_out_asv.csv`, which is in the logs directory.
+The upper and lower bounds of the length filtering are provided by `primer_data.csv`. The filtered out ASVs are written to the file `filtered_out_asv.csv`, which is in the logs directory.
+
+### Classifying sequence taxononomy
+
+We use [dada2's naive Bayesian classifier](https://pubmed.ncbi.nlm.nih.gov/17586664/) to classify our final dataset of merged ASVs using the `assignTaxonomy` function and custom taxonomic reference databases stored in the metadata folder, for the specific primer that we're targeting. 
+
+Once ASVs are classified, we store them in a database with a unique sequence hash. In future runs of the same primer, this pipeline will first refer to the sequence hash database to identify sequences that have already been classified. IDing those sequences and removing them from the sequences to be classified can greatly reduce the amount of time needed in this step. That can be very helpful, since this is one of the more time consuming steps in the pipeline. Read more about how we generate the hash database below:
 
 ### Sequence Hashing & Known Sequence Database
+
 To aid in keeping track of sequences in multi-sample experiments, we applied a hashing algorithm to the sequences DADA2 finds.  Hashing "translates" our DNA sequences into a shorter sequence of letters, numbers, and symbols.  These sequences are shorter and easier to store.  To learn more about hashing algorithms, check out this [link](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1138/lectures/19/Slides19.pdf).  
 
 Here is the code that implements the hashing on found ASV's 
